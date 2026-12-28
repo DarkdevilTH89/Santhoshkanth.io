@@ -8,7 +8,11 @@ const CONFIG={
     // ,{url:"https://drive.google.com/file/d/FILE_ID/view",caption:"Conference 2026"}
   ],
   collaborations:[
-    // {title:"Joint study with University X",desc:"Vocabulary and AI",url:"https://..."},
+    {stage:"Ongoing · Data Collection",title:"Technology-Aided Vocabulary Development for Low-Proficiency Secondary Students",desc:"Phornphinit Namuangrak (Principal Investigator) · Santhoshkanth Kamaraj (Co-Investigator)"},
+    {stage:"Ongoing · IRB Board",title:"Quizlet-Aided Technical Vocabulary Development Among Computer Science Undergraduate Students",desc:"Santhoshkanth Kamaraj (Principal Investigator) · Dr. Sirikanya Worachin (Co-Investigator)"},
+    {stage:"Ongoing · IRB Board",title:"AI-Mediated Feedback, Multilingual Identity, and Evolving Among Undergraduate Students: A Multiple Case Study",desc:"Santhoshkanth Kamaraj (Principal Investigator) · Maneenoot (Co-Investigator)"},
+    {stage:"Discussion Stage",title:"Translingual Meaning-Making of Pre-Service Teachers",desc:"Santhoshkanth Kamaraj (Principal Investigator) · Asst. Prof. Dr. Angcharin Thongban (Co-Investigator)"},
+    {stage:"Ongoing · IRB Board",title:"AI-Policy Enactment in Rajabhat Universities",desc:"Santhoshkanth Kamaraj (Principal Investigator) · Asst. Prof. Dr. Angcharin Thongban (Co-Investigator) · Asst. Prof. Dr. Thanaporn Pantawee (Co-Investigator)"}
   ],
   library:[
     // {title:"Vlogging study slides",desc:"THAITESOL 2026",url:"https://docs.google.com/presentation/d/ID/edit"},
@@ -20,7 +24,7 @@ const CONFIG={
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('lang')||'en';
-const PAGES=[['index.html','Home','หน้าแรก'],['profile.html','Profile','ประวัติ'],['publications.html','Publications','ผลงาน'],['classes.html','Classes','การสอน'],['projects.html','Projects','โครงการและสื่อ']];
+const PAGES=[['index.html','Home','หน้าแรก'],['academic-profile.html','Academic Profile','โปรไฟล์วิชาการ'],['publications.html','Publications','ผลงาน'],['classes.html','Classes','การสอน'],['evaluations.html','Student Feedback','ผลประเมินการสอน'],['projects.html','Projects','โครงการและสื่อ'],['contact.html','Contact','ติดต่อ']];
 const here=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>Santhoshkanth Kamaraj</b><span data-th="งานวิชาการและงานวิจัย">Academic work &amp; research</span></a><nav aria-label="Main">${PAGES.map(([h,e,t])=>`<a href="${h}" data-th="${t}"${h===here?' aria-current="page"':''}>${e}</a>`).join('')}</nav><div class="ctl"><button id="lang" aria-label="Switch language">TH</button><button id="theme" aria-label="Toggle dark mode">Dark</button></div></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap">© 2026 Santhoshkanth Kamaraj · Roi Et Rajabhat University</div></footer><div class="toast" id="toast" role="status"></div>`);
@@ -33,9 +37,44 @@ $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'
 $$('[data-th]').forEach(e=>e.dataset.en=e.textContent);
 function setLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;$$('[data-th]').forEach(e=>e.textContent=l==='th'?e.dataset.th:e.dataset.en);$('#lang').textContent=l==='th'?'EN':'TH';window.renderLib&&renderLib(libF);window.renderCol&&renderCol()}
 $('#lang').onclick=()=>setLang(lang==='th'?'en':'th');
-/* citations + email copy */
+/* citations + email copy + 8-format citation downloader */
 $$('.copy').forEach(b=>b.onclick=()=>copy(b.dataset.cite,lang==='th'?'คัดลอกแล้ว':'Citation copied'));
 $$('[data-mail]').forEach(b=>b.onclick=()=>copy('santhoshkanth88@reru.ac.th',lang==='th'?'คัดลอกอีเมลแล้ว':'Email copied'));
+const PUBS={
+  p1:{authors:[['Kamaraj','Santhoshkanth']],year:'2025',title:'Exploring the Impact of Microsoft Flip on Vocabulary Retention of Thai Business English Undergraduates',journal:'BRU ELT Journal',vol:'',issue:'',pages:'',url:'https://so14.tci-thaijo.org/index.php/bru_elt_journal/article/view/1741',doi:''},
+  p2:{authors:[['Kamaraj','Santhoshkanth'],['Thongpan','A.'],['Hamcumpai','S.']],year:'2026',title:"Effects of Using Microsoft Flip on Undergraduate Students' Speaking Skills",journal:'BRU ELT Journal',vol:'',issue:'',pages:'',url:'https://doi.org/10.62819/bej.2026.2574',doi:'10.62819/bej.2026.2574'},
+  p3:{authors:[['Kamaraj','Santhoshkanth']],year:'2026',title:'Bridging the Proficiency Gap: Vlogging as a Pedagogical Tool for Vocabulary Development and Speaking Skills of Thai EFL Pre-Service Teachers',journal:'THAITESOL Journal',vol:'',issue:'',pages:'',url:'https://so05.tci-thaijo.org/index.php/thaitesoljournal/article/view/284585',doi:''},
+  p4:{authors:[['Kamaraj','Santhoshkanth']],year:'2026',title:'A course in English teaching and its relevance to teacher education in Isaan, Thailand',journal:'SALAYA: Journal of Language, Culture and Society',vol:'45',issue:'2',pages:'170–173',url:'https://so03.tci-thaijo.org/index.php/JLC/article/view/304784',doi:''}
+};
+const fmtCite=(p,f)=>{
+  const ini=a=>a.map(([l,g])=>`${l}, ${g[0]}.`).join(', '),apaA=a=>a.length>1?a.slice(0,-1).map(([l,g])=>`${l}, ${g[0]}.`).join(', ')+`, & ${a[a.length-1][0]}, ${a[a.length-1][1][0]}.`:`${a[0][0]}, ${a[0][1][0]}.`;
+  const vip=p.vol?`, ${p.vol}${p.issue?`(${p.issue})`:''}${p.pages?`, ${p.pages}`:''}`:'';
+  const mlaA=a=>a.length>1?`${a[0][0]}, ${a[0][1]}, et al.`:`${a[0][0]}, ${a[0][1]}`;
+  const ieeeA=a=>a.map(([l,g])=>`${g[0]}. ${l}`).join(', ');
+  const vanA=a=>a.map(([l,g])=>`${l} ${g[0]}`).join(', ');
+  const map={
+    apa:{ext:'txt',text:`${apaA(p.authors)} (${p.year}). ${p.title}. ${p.journal}${vip}. ${p.url}`},
+    mla:{ext:'txt',text:`${mlaA(p.authors)}. "${p.title}." ${p.journal}${p.vol?`, vol. ${p.vol}`:''}${p.issue?`, no. ${p.issue}`:''}, ${p.year}${p.pages?`, pp. ${p.pages}`:''}. ${p.url}.`},
+    chicago:{ext:'txt',text:`${mlaA(p.authors)}. "${p.title}." ${p.journal}${p.vol?` ${p.vol}`:''}${p.issue?`, no. ${p.issue}`:''} (${p.year})${p.pages?`: ${p.pages}`:''}. ${p.url}.`},
+    harvard:{ext:'txt',text:`${ini(p.authors)} (${p.year}) '${p.title}', ${p.journal}${vip}. Available at: ${p.url}.`},
+    ieee:{ext:'txt',text:`${ieeeA(p.authors)}, "${p.title}," ${p.journal}${p.vol?`, vol. ${p.vol}`:''}${p.issue?`, no. ${p.issue}`:''}${p.pages?`, pp. ${p.pages}`:''}, ${p.year}. [Online]. Available: ${p.url}`},
+    vancouver:{ext:'txt',text:`${vanA(p.authors)}. ${p.title}. ${p.journal}. ${p.year}${p.vol?`;${p.vol}${p.issue?`(${p.issue})`:''}${p.pages?`:${p.pages}`:''}`:''}. Available from: ${p.url}`},
+    bibtex:{ext:'bib',text:`@article{kamaraj${p.year}_${p.title.split(' ')[0].toLowerCase()},\n  author = {${p.authors.map(([l,g])=>`${l}, ${g}`).join(' and ')}},\n  title = {${p.title}},\n  journal = {${p.journal}},\n  year = {${p.year}},${p.vol?`\n  volume = {${p.vol}},`:''}${p.issue?`\n  number = {${p.issue}},`:''}${p.pages?`\n  pages = {${p.pages}},`:''}${p.doi?`\n  doi = {${p.doi}},`:''}\n  url = {${p.url}}\n}`},
+    ris:{ext:'ris',text:`TY  - JOUR\n${p.authors.map(([l,g])=>`AU  - ${l}, ${g}`).join('\n')}\nPY  - ${p.year}\nTI  - ${p.title}\nJO  - ${p.journal}\n${p.vol?`VL  - ${p.vol}\n`:''}${p.issue?`IS  - ${p.issue}\n`:''}${p.pages?`SP  - ${p.pages}\n`:''}UR  - ${p.url}\nER  - `}
+  };
+  return map[f];
+};
+const CITE_FMTS=[['apa','APA 7th','.txt'],['mla','MLA 9th','.txt'],['chicago','Chicago','.txt'],['harvard','Harvard','.txt'],['ieee','IEEE','.txt'],['vancouver','Vancouver','.txt'],['bibtex','BibTeX','.bib'],['ris','RIS','.ris']];
+$$('.cite-drop').forEach(d=>{
+  const id=d.dataset.pub,btn=document.createElement('button');btn.type='button';btn.className='btn';btn.setAttribute('aria-expanded','false');btn.textContent='Citation ▾';
+  const menu=document.createElement('div');menu.className='cite-menu';
+  CITE_FMTS.forEach(([k,lbl,ext])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`${lbl}<span>${lang==='th'?'คัดลอก':'Copy'}</span>`;b.onclick=()=>{const res=fmtCite(PUBS[id],k);copy(res.text,lang==='th'?`คัดลอก ${lbl} แล้ว`:`Copied ${lbl} citation`);d.classList.remove('open');btn.setAttribute('aria-expanded','false')};menu.append(b)});
+  btn.onclick=e=>{e.stopPropagation();const o=!d.classList.contains('open');$$('.cite-drop.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))};
+  d.append(btn,menu);
+});
+document.addEventListener('click',()=>$$('.cite-drop.open').forEach(x=>x.classList.remove('open')));
+/* contact form */
+$('#contactForm')&&($('#contactForm').onsubmit=e=>{e.preventDefault();const n=$('#cfName').value.trim(),em=$('#cfEmail').value.trim(),msg=$('#cfMsg').value.trim();const sub=encodeURIComponent(`Portfolio Inquiry from ${n}`),body=encodeURIComponent(`Name: ${n}\nEmail: ${em}\n\nMessage:\n${msg}`);location.href=`mailto:santhoshkanth88@reru.ac.th?subject=${sub}&body=${body}`;toast(lang==='th'?'กำลังเปิดแอปอีเมล...':'Opening email client...')});
 /* publication filter */
 $('#pubTabs')&&($('#pubTabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;$$('#pubTabs .chip').forEach(x=>x.classList.toggle('on',x===b));$$('.pub').forEach(p=>p.hidden=!(b.dataset.f==='all'||p.dataset.tags.split(' ').includes(b.dataset.f)))});
 /* counters */
@@ -80,7 +119,7 @@ if($('#libGrid')){
   window.renderCol=()=>{const g=$('#colGrid'),th=lang==='th'?1:0;g.textContent='';
     if(!col.length){const e=document.createElement('div');e.className='empty';e.textContent=th?'รายการความร่วมมือจะแสดงที่นี่':'Collaborations will be listed here.';g.append(e);return}
     col.forEach(c=>{const a=document.createElement(c.url?'a':'div');a.className='card';if(c.url){a.href=c.url;a.target='_blank';a.rel='noopener'}
-      a.innerHTML='<div class="b"><h3></h3><p></p></div>';$('h3',a).textContent=c.title||'';$('p',a).textContent=c.desc||'';g.append(a)})};
+      a.innerHTML='<div class="b"><span class="badge"></span><h3></h3><p></p></div>';$('.badge',a).textContent=c.stage||'';if(!c.stage)$('.badge',a).remove();$('h3',a).textContent=c.title||'';$('p',a).textContent=c.desc||'';g.append(a)})};
   if(!lib.length)$('#libTabs').style.display='none';
   $('#libTabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;$$('#libTabs .chip').forEach(x=>x.classList.toggle('on',x===b));renderLib(libF)};
   gal.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',g.caption||'Open photo '+(i+1));const im=img(g.thumb,g.caption||'Photo '+(i+1),g.alt);im.addEventListener('failed',()=>b.remove());b.append(im);b.onclick=()=>open(gal,i);$('#galGrid').append(b)});
