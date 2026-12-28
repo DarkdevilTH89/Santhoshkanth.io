@@ -67,3 +67,14 @@ footer{margin-top:72px;padding:26px 0;border-top:1px solid var(--line);color:var
 h2[id]{scroll-margin-top:90px}
 
 .top .ctl button{background:transparent;color:#fff;border-color:rgba(201,207,218,.55)}.top .ctl button:hover{border-color:var(--gold)}
+.yr-h{font-size:1.35rem;margin:34px 0 12px;color:var(--accent);display:flex;align-items:baseline;gap:10px}
+.yr-h span{font:500 .95rem Sarabun,sans-serif;color:var(--muted)}
+.sem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sem-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);padding:16px 18px}
+.sem-card h3{font-size:1.08rem;margin:0 0 10px;color:var(--ink)}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.clist li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.95rem}
+.clist li:first-child{border-top:0;padding-top:0}
+.ccode{font-weight:600;color:var(--accent);white-space:nowrap;font-size:.86rem}
+.cname{flex:1;color:var(--ink)}
+.csec{color:var(--muted);font-size:.85rem;white-space:nowrap}
