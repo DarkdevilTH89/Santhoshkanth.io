@@ -24,7 +24,7 @@ const CONFIG={
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('lang')||'en';
-const PAGES=[['index.html','Home','หน้าแรก'],['academic-profile.html','Academic Profile','โปรไฟล์วิชาการ'],['publications.html','Publications','ผลงาน'],['classes.html','Classes','การสอน'],['evaluations.html','Student Feedback','ผลประเมินการสอน'],['projects.html','Projects','โครงการและสื่อ'],['contact.html','Contact','ติดต่อ']];
+const PAGES=[['index.html','Home','หน้าแรก'],['academic-profile.html','Academic Profile','โปรไฟล์วิชาการ'],['publications.html','Publications','ผลงาน'],['classes.html','Classes','การสอน'],['evaluations.html',"Students' Teaching Evaluation",'การประเมินการสอน'],['projects.html','Projects','โครงการและสื่อ'],['contact.html','Contact','ติดต่อ']];
 const here=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>Santhoshkanth Kamaraj</b><span data-th="งานวิชาการและงานวิจัย">Academic work &amp; research</span></a><nav aria-label="Main">${PAGES.map(([h,e,t])=>`<a href="${h}" data-th="${t}"${h===here?' aria-current="page"':''}>${e}</a>`).join('')}</nav><div class="ctl"><button id="lang" aria-label="Switch language">TH</button><button id="theme" aria-label="Toggle dark mode">Dark</button></div></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap">© 2026 Santhoshkanth Kamaraj · Roi Et Rajabhat University</div></footer><div class="toast" id="toast" role="status"></div>`);

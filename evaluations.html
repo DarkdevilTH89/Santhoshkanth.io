@@ -1,5 +1,265 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Students' Feedback on my classes | Santhoshkanth Kamaraj</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main><div class="wrap">
-<h1 class="page-h rise" data-th="ข้อเสนอแนะจากนักศึกษาต่อรายวิชาที่สอน">Students' Feedback on my classes</h1>
-<p class="intro" data-th="ข้อมูลและแผนภาพผลประเมินการสอนจะแสดงที่นี่">Visuals and student feedback data will be added here.</p>
-<div class="empty" data-th="ยังไม่มีข้อมูลในขณะนี้">No feedback data added yet.</div>
-</div></main><script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Students' Teaching Evaluation | Santhoshkanth Kamaraj</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main><div class="wrap">
+<h1 class="page-h rise" data-th="การประเมินการสอนจากนักศึกษา">Students' Teaching Evaluation</h1>
+<p class="intro" data-th="สรุปผลประเมินการสอนอย่างเป็นทางการจากมหาวิทยาลัยราชภัฏร้อยเอ็ด (ภาคเรียน 1/2566 – 1/2569)">Official university student teaching evaluation metrics across 31 unique course sections (Semesters 1/2566 – 1/2569).</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="appleRing" x1="0%" y1="0%" x2="100%" y2="100%">
+   <stop offset="0%" stop-color="var(--accent)"/>
+   <stop offset="100%" stop-color="var(--gold)"/>
+  </linearGradient>
+ </defs>
+</svg>
+
+<div class="eval-shell">
+ <div class="seg-wrap">
+  <div class="seg-ctrl" id="semCtrl" role="group" aria-label="Filter by semester"></div>
+  <div class="seg-ctrl" id="courseCtrl" role="group" aria-label="Filter by course"></div>
+ </div>
+
+ <div class="bento">
+  <div class="tile hero-kpi">
+   <div>
+    <div class="kpi-sub" data-th="คะแนนเฉลี่ยถ่วงน้ำหนัก (เต็ม 5.00)">Weighted Overall Rating (out of 5.00)</div>
+    <div class="kpi-num" id="kpiOverall">0.00</div>
+    <div class="kpi-lbl" id="kpiScope">All Semesters · All Courses</div>
+   </div>
+   <div class="ring hero-ring">
+    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringOverall" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"/></svg>
+    <span id="pctOverall">0%</span>
+   </div>
+  </div>
+
+  <div class="tile kpi"><div class="kpi-num" id="kpiEval">0</div><div class="kpi-lbl" data-th="จำนวนผู้ประเมิน">Evaluations</div></div>
+  <div class="tile kpi"><div class="kpi-num" id="kpiSec">0</div><div class="kpi-lbl" data-th="หมู่เรียน">Sections</div></div>
+  <div class="tile kpi"><div class="kpi-num" id="kpiSelf">0.00</div><div class="kpi-lbl" data-th="ประเมินตนเอง (ส่วนที่ 2)">Self-Eval (Part 2)</div></div>
+
+  <div class="tile pillar">
+   <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringInst" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"/></svg><span id="valInst">0.00</span></div>
+   <div><h3 style="font-size:1.15rem" data-th="ด้านผู้สอน">Instructor</h3><p class="muted" style="margin:4px 0 0;font-size:.88rem" data-th="ความพร้อม ความรู้ จริยธรรม และความตรงต่อเวลา (ข้อ 1–7)">Preparation, expertise, ethics &amp; punctuality (Items 1–7)</p></div>
+  </div>
+
+  <div class="tile pillar">
+   <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringCont" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"/></svg><span id="valCont">0.00</span></div>
+   <div><h3 style="font-size:1.15rem" data-th="ด้านเนื้อหา">Content</h3><p class="muted" style="margin:4px 0 0;font-size:.88rem" data-th="ความทันสมัย ความสอดคล้องกับแผน และคุณธรรม (ข้อ 8–10)">Relevance, syllabus alignment &amp; ethics (Items 8–10)</p></div>
+  </div>
+
+  <div class="tile pillar">
+   <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringAct" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"/></svg><span id="valAct">0.00</span></div>
+   <div><h3 style="font-size:1.15rem" data-th="ด้านกิจกรรมการสอน">Teaching Activities</h3><p class="muted" style="margin:4px 0 0;font-size:.88rem" data-th="การสอนเป็นลำดับขั้นตอนและสอดคล้องกับรายวิชา (ข้อ 11–13)">Structured pedagogy &amp; alignment (Items 11–13)</p></div>
+  </div>
+
+  <div class="tile chart">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+    <h3 style="font-size:1.25rem" data-th="แนวโน้มคะแนนรายภาคเรียน (1/2566 – 1/2569)">Semester Trend (1/2566 – 1/2569)</h3>
+    <span class="muted" style="font-size:.86rem" data-th="ชี้ที่จุดเพื่อดูรายละเอียดแต่ละภาคเรียน">Hover points for semester breakdown</span>
+   </div>
+   <div class="trend-box" id="trendBox"><div class="trend-tip" id="trendTip"></div></div>
+  </div>
+
+  <div class="tile criteria">
+   <h3 style="font-size:1.25rem" data-th="คะแนนเฉลี่ยรายข้อ (ส่วนที่ 1: 13 ตัวชี้วัด)">13-Item Criteria Breakdown (Part 1)</h3>
+   <div class="crit-list" id="critList"></div>
+  </div>
+ </div>
+
+ <h2 style="margin-top:28px" data-th="รายละเอียดรายหมู่เรียน">Evaluated Course Sections</h2>
+ <div class="sec-grid" id="secGrid"></div>
+</div>
+</div></main>
+<script src="app.js"></script>
+<script src="evals-data.js"></script>
+<script>
+(()=>{
+  const CRITERIA=[
+    ['Syllabus distribution','แจกรายละเอียดการสอน'],
+    ['Syllabus explanation','ชี้แจงรายละเอียดการสอน'],
+    ['Subject knowledge & ability','ความรู้ ความสามารถของครูผู้สอน'],
+    ['Ethics & moral conduct','ความมีคุณธรรม จริยธรรมของผู้สอน'],
+    ['Personality & attire','บุคลิกภาพและการแต่งกายเหมาะสม'],
+    ['Teaching preparation','การเตรียมความพร้อม/เตรียมการสอน'],
+    ['Punctuality','เข้าและเลิกสอนตรงเวลา'],
+    ['Engaging & up-to-date content','เนื้อหาน่าสนใจ ทันสมัย'],
+    ['Syllabus alignment (content)','เนื้อหาสอดคล้องกับคำอธิบายรายวิชา'],
+    ['Ethics integration (content)','สอดแทรกคุณธรรมในเนื้อหา'],
+    ['Structured teaching steps','สอนเป็นลำดับตามแผนการสอน'],
+    ['Activity & syllabus alignment','กิจกรรมสอดคล้องกับคำอธิบายรายวิชา'],
+    ['Ethics integration (activities)','สอดแทรกคุณธรรมในกิจกรรมการสอน']
+  ];
+  const SEMS=['All','1/2569','2/2568','1/2568','2/2567','1/2567','2/2566','1/2566'];
+  const COURSES=['All',...new Set(EVALS.map(e=>e.c))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));
+  let curSem='All',curCourse='All';
+  const CIRC=2*Math.PI*42;
+
+  const mkSeg=(el,list,get,set)=>{
+    el.textContent='';
+    list.forEach(v=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=v==='All'?(lang==='th'?'ทั้งหมด':'All'):v;
+      b.classList.toggle('on',get()===v);
+      b.onclick=()=>{set(v);[...el.children].forEach((c,i)=>c.classList.toggle('on',list[i]===v));render()};
+      el.append(b);
+    });
+  };
+
+  const ringAnim=new WeakMap();
+  const spawnRingParticles=(el,pct)=>{
+    const wrap=el.closest('.ring');
+    let cv=wrap.querySelector('canvas');
+    if(!cv){cv=document.createElement('canvas');wrap.append(cv)}
+    const prev=ringAnim.get(wrap);if(prev)cancelAnimationFrame(prev);
+    const dpr=devicePixelRatio||1,size=wrap.clientWidth+28;
+    cv.width=size*dpr;cv.height=size*dpr;
+    const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cx=size/2,cy=size/2,r=(wrap.clientWidth/2)*(42/50);
+    const cs=getComputedStyle(document.documentElement);
+    const c1=cs.getPropertyValue('--accent').trim()||'#1E3FA6',c2=cs.getPropertyValue('--gold').trim()||'#C9A227';
+    const parts=[],dur=850,t0=performance.now();
+    const tick=t=>{
+      const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+      ctx.clearRect(0,0,size,size);
+      if(p<1){
+        const ang=-Math.PI/2+e*pct*Math.PI*2;
+        const tx=cx+Math.cos(ang)*r,ty=cy+Math.sin(ang)*r;
+        for(let k=0;k<3;k++){
+          const spread=(Math.random()-.5)*1.4,spd=.5+Math.random()*1.5;
+          parts.push({x:tx+(Math.random()-.5)*4,y:ty+(Math.random()-.5)*4,vx:Math.cos(ang+spread)*spd,vy:Math.sin(ang+spread)*spd,life:1,sz:1.4+Math.random()*2.2,col:Math.random()>.45?c2:c1});
+        }
+        ctx.beginPath();ctx.arc(tx,ty,4.5,0,Math.PI*2);ctx.fillStyle=c2;ctx.globalAlpha=.7*(1-p*.4);ctx.fill();
+      }
+      for(let i=parts.length-1;i>=0;i--){
+        const pt=parts[i];pt.x+=pt.vx;pt.y+=pt.vy;pt.life-=.038;
+        if(pt.life<=0){parts.splice(i,1);continue}
+        ctx.globalAlpha=pt.life;ctx.fillStyle=pt.col;
+        ctx.beginPath();ctx.arc(pt.x,pt.y,pt.sz*pt.life,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(p<1||parts.length)ringAnim.set(wrap,requestAnimationFrame(tick));
+      else ctx.clearRect(0,0,size,size);
+    };
+    ringAnim.set(wrap,requestAnimationFrame(tick));
+  };
+
+  const setRing=(id,val)=>{
+    const el=document.getElementById(id);
+    const pct=Math.max(0,Math.min(1,val/5));
+    el.style.transition='none';
+    el.style.strokeDashoffset=CIRC;
+    el.getBoundingClientRect();
+    el.style.transition='';
+    el.style.strokeDashoffset=CIRC*(1-pct);
+    spawnRingParticles(el,pct);
+  };
+
+  const animVal=(el,target,dec=2)=>{
+    const start=parseFloat(el.textContent)||0,t0=performance.now();
+    const step=t=>{
+      const p=Math.min((t-t0)/550,1),e=1-Math.pow(1-p,3);
+      el.textContent=(start+(target-start)*e).toFixed(dec);
+      if(p<1)requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const renderTrend=()=>{
+    const box=document.getElementById('trendBox'),tip=document.getElementById('trendTip');
+    box.querySelector('svg')?.remove();
+    const order=['1/2566','2/2566','1/2567','2/2567','1/2568','2/2568','1/2569'];
+    const pts=order.map(s=>{
+      const sub=EVALS.filter(e=>e.s===s&&(curCourse==='All'||e.c===curCourse));
+      const n=sub.reduce((a,b)=>a+b.n,0);
+      const m=n?sub.reduce((a,b)=>a+b.p1*b.n,0)/n:null;
+      return {s,n,secs:sub.length,m};
+    }).filter(p=>p.m!==null);
+    if(!pts.length)return;
+    const W=760,H=200,px=42,py=22,uw=W-px*2,uh=H-py*2;
+    const minY=3.0,maxY=5.0;
+    const coords=pts.map((p,idx)=>({
+      ...p,
+      x:pts.length===1?W/2:px+(idx/(pts.length-1))*uw,
+      y:py+((maxY-p.m)/(maxY-minY))*uh
+    }));
+    const dLine=coords.map((c,i)=>`${i?'L':'M'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const dArea=`${dLine} L${coords[coords.length-1].x.toFixed(1)},${H-py} L${coords[0].x.toFixed(1)},${H-py} Z`;
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    svg.innerHTML=`
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+      ${[3.5,4.0,4.5,5.0].map(v=>{
+        const y=py+((maxY-v)/(maxY-minY))*uh;
+        return `<line x1="${px}" y1="${y}" x2="${W-px}" y2="${y}" stroke="var(--line)" stroke-dasharray="4 4" opacity=".6"/><text x="${px-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v.toFixed(1)}</text>`;
+      }).join('')}
+      <path d="${dArea}" fill="url(#areaGrad)"/>
+      <path d="${dLine}" fill="none" stroke="url(#appleRing)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${coords.map((c,i)=>`
+        <text x="${c.x}" y="${H-4}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${c.s}</text>
+        <circle class="trend-dot" data-i="${i}" cx="${c.x}" cy="${c.y}" r="5.5" fill="var(--surface)" stroke="${c.s===curSem?'var(--gold)':'var(--accent)'}" stroke-width="3"/>
+      `).join('')}
+    `;
+    svg.querySelectorAll('.trend-dot').forEach(dot=>{
+      const c=coords[+dot.dataset.i];
+      dot.onmouseenter=()=>{
+        tip.textContent=`${c.s}: ${c.m.toFixed(2)} / 5.00 (${c.secs} sections, ${c.n} evals)`;
+        tip.style.left=`${(c.x/W)*100}%`;tip.style.top=`${(c.y/H)*100}%`;
+        tip.classList.add('show');
+      };
+      dot.onmouseleave=()=>tip.classList.remove('show');
+    });
+    box.append(svg);
+  };
+
+  function render(){
+    const list=EVALS.filter(e=>(curSem==='All'||e.s===curSem)&&(curCourse==='All'||e.c===curCourse));
+    const totN=list.reduce((a,b)=>a+b.n,0);
+    const wP1=totN?list.reduce((a,b)=>a+b.p1*b.n,0)/totN:0;
+    const wP2=totN?list.reduce((a,b)=>a+b.p2*b.n,0)/totN:0;
+    const wItems=Array.from({length:13},(_,idx)=>totN?list.reduce((a,b)=>a+b.i[idx]*b.n,0)/totN:0);
+    const inst=wItems.slice(0,7).reduce((a,b)=>a+b,0)/7;
+    const cont=wItems.slice(7,10).reduce((a,b)=>a+b,0)/3;
+    const act=wItems.slice(10,13).reduce((a,b)=>a+b,0)/3;
+
+    animVal(document.getElementById('kpiOverall'),wP1,2);
+    animVal(document.getElementById('kpiEval'),totN,0);
+    animVal(document.getElementById('kpiSec'),list.length,0);
+    animVal(document.getElementById('kpiSelf'),wP2,2);
+    document.getElementById('pctOverall').textContent=`${Math.round((wP1/5)*100)}%`;
+    document.getElementById('kpiScope').textContent=`${curSem==='All'?(lang==='th'?'ทุกภาคเรียน':'All Semesters'):curSem} · ${curCourse==='All'?(lang==='th'?'ทุกรายวิชา':'All Courses'):curCourse}`;
+
+    setRing('ringOverall',wP1);setRing('ringInst',inst);setRing('ringCont',cont);setRing('ringAct',act);
+    document.getElementById('valInst').textContent=inst.toFixed(2);
+    document.getElementById('valCont').textContent=cont.toFixed(2);
+    document.getElementById('valAct').textContent=act.toFixed(2);
+
+    const cl=document.getElementById('critList');cl.textContent='';
+    CRITERIA.forEach((lbl,i)=>{
+      const val=wItems[i],row=document.createElement('div');row.className='crit-row';
+      row.innerHTML=`<div class="crit-top"><span>${i+1}. ${lang==='th'?lbl[1]:lbl[0]}</span><b>${val.toFixed(2)}</b></div><div class="bar-track"><div class="bar-fill"></div></div>`;
+      cl.append(row);
+      requestAnimationFrame(()=>{row.querySelector('.bar-fill').style.width=`${(val/5)*100}%`});
+    });
+
+    const sg=document.getElementById('secGrid');sg.textContent='';
+    if(!list.length){sg.innerHTML='<div class="empty">No matching evaluation records.</div>'}
+    else{
+      list.forEach(r=>{
+        const card=document.createElement('div');card.className='sec-tile';
+        card.innerHTML=`<div class="sec-top"><span class="sec-code">${r.c}</span><span class="sec-sem">${r.s}</span></div><h4>${r.t}</h4><div class="sec-major">${r.m} · Group ${r.g}</div><div class="sec-scores"><span>${r.n} ${lang==='th'?'คน':'evals'}</span><span>Part 1: <b>${r.p1.toFixed(2)}</b> · Part 2: ${r.p2.toFixed(2)}</span></div>`;
+        sg.append(card);
+      });
+    }
+    renderTrend();
+  }
+
+  mkSeg(document.getElementById('semCtrl'),SEMS,()=>curSem,v=>curSem=v);
+  mkSeg(document.getElementById('courseCtrl'),COURSES,()=>curCourse,v=>curCourse=v);
+  const origLang=document.getElementById('lang').onclick;
+  document.getElementById('lang').onclick=()=>{origLang();mkSeg(document.getElementById('semCtrl'),SEMS,()=>curSem,v=>curSem=v);mkSeg(document.getElementById('courseCtrl'),COURSES,()=>curCourse,v=>curCourse=v);render()};
+  render();
+})();
+</script>
+</body></html>
